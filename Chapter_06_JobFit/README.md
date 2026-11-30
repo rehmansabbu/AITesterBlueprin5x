@@ -9,6 +9,8 @@ Build a premium, local-first job search command center from a single detailed pr
 | `Prompt_JobTracker.md` | The prompt that specifies the full CareerFlow application. |
 | `JobTracker/` | The implementation — Vite + React + TypeScript, built from the prompt. See [JobTracker/README.md](./JobTracker/README.md) for details. |
 
+Live demo: <https://ai5x-jobtrackeraiagent.vercel.app>
+
 ## CareerFlow — Job Search Command Center
 
 A working local-first job tracker with no backend, no accounts, and no external API calls:

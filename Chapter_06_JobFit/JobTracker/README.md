@@ -2,6 +2,8 @@
 
 A local-first job search management app built from the Chapter 6 prompt. All data stays in the browser (IndexedDB) — no backend, no accounts, no external API calls.
 
+Live demo: <https://ai5x-jobtrackeraiagent.vercel.app>
+
 ## Run
 
 ```bash
