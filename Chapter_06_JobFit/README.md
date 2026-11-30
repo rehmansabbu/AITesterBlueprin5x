@@ -1,44 +1,29 @@
 # Chapter 06 — Job Fit
 
-A local-first **Job Tracker** built from a single prompt. The chapter shows how a detailed prompt can produce a complete, working web app with no backend.
+Build a premium, local-first job search command center from a single detailed prompt.
 
 ## Folder contents
 
 | Path | Description |
 |---|---|
-| `Prompt_JobTracker.md` | The prompt used to build the app. |
-| `JobTracker/` | The Vite + React implementation. See its [README](./JobTracker/README.md) for project-level details. |
+| `Prompt_JobTracker.md` | The prompt that specifies the full CareerFlow application. |
+| `JobTracker/` | The implementation — Vite + React + TypeScript, built from the prompt. See [JobTracker/README.md](./JobTracker/README.md) for details. |
 
-## What it does
+## CareerFlow — Job Search Command Center
 
-Track job applications on a six-column Kanban board. Everything is stored in the browser with IndexedDB — no server, no accounts, no API calls.
+A working local-first job tracker with no backend, no accounts, and no external API calls:
 
-**Columns:** Wishlist → Applied → Follow-up → Interview → Offer → Rejected
+- Dashboard with metrics, activity chart, funnel, upcoming actions, recent activity, and priority applications
+- Applications Kanban with drag-and-drop and a sortable table view
+- Job detail workspace with notes, follow-ups, interview rounds, and an activity timeline
+- Follow-ups and interviews pages, including a calendar view
+- Company CRM and resume library
+- Analytics calculated from real user data
+- Global search, combined filters, notifications, light/dark/system themes
+- JSON/CSV export, JSON import with preview, and merge/replace confirmation
+- Optional demo data that can be removed without affecting real records
 
-**Each job card stores:** company, role, LinkedIn URL, resume used, date applied, salary range, notes, and status. Cards show a resume tag, days since applied, and a clickable LinkedIn link.
-
-## Features
-
-- Drag-and-drop between columns (with column counts updating live)
-- Add/edit via a slide-over form with required-field validation
-- Delete with confirmation
-- Search by company or role
-- Sort by date applied (newest/oldest)
-- Light/dark mode
-- JSON export/import for backup and restore
-- Responsive layout with independently scrollable columns
-
-## Tech stack
-
-| Layer | Choice |
-|---|---|
-| Build tool | Vite |
-| UI | React (functional components + hooks) |
-| Styling | Tailwind CSS |
-| Drag and drop | `@dnd-kit/core` |
-| Persistence | IndexedDB via `idb` |
-
-## Run it
+## Run
 
 ```bash
 cd JobTracker
@@ -47,14 +32,3 @@ npm run dev
 ```
 
 Open <http://localhost:5173>.
-
-Other scripts:
-
-```bash
-npm run build   # production build into dist/
-npm run lint    # oxlint
-```
-
-## How data is stored
-
-The app opens an IndexedDB database named `job-tracker` with a single `jobs` object store keyed by `id` (with `status` and `dateApplied` indexes). Every create, update, drag, and delete is written immediately, so a page reload restores the board exactly as you left it. Use **Export** in the header to download a JSON snapshot, and **Import** to merge one back in.
