@@ -1,0 +1,9 @@
+
+my_list = [4,5,6]
+
+my_tuple = tuple(my_list)
+print(my_tuple)
+
+# reverse Tuple to List
+
+print(list(my_tuple))
